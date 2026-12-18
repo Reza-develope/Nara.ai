@@ -2,9 +2,12 @@
 name: Build Nara AI APK
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -13,6 +16,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Extract Full ZIP
+        run: |
+          mkdir -p /tmp/nara-src
+          unzip -q nara-ai-apk-github.zip -d /tmp/nara-src
+          rsync -a --exclude='.github/' /tmp/nara-src/nara-ai/ ./
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -25,7 +34,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install
+      - name: Install Dependencies
         run: npm install
 
       - name: Build Web
