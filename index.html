@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<title>Nara</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://tessdata.projectnaptha.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app v2" id="app">
+  <header class="top">
+    <button id="menu" class="ikon" type="button" aria-label="Buka riwayat chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <div class="versi">
+      <button id="versiBtn" class="versi-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="versiMenu">
+        <span class="logo" aria-hidden="true"></span><span id="versiNama">Nara 2.0</span>
+        <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="versiMenu" class="pop" role="menu" aria-label="Pilih versi Nara" hidden>
+        <button type="button" class="pilihan" role="menuitemradio" data-versi="2" aria-checked="true"><span class="p-judul">Nara 2.0 <em>Baru</em></span><span class="p-ket">Membaca konteks, tujuan, beberapa langkah, sumber, kriteria, batasan, format, dan prioritas; memeriksa jawaban melalui bank pengetahuan.</span></button>
+        <button type="button" class="pilihan" role="menuitemradio" data-versi="1" aria-checked="false"><span class="p-judul">Nara 1.0</span><span class="p-ket">Versi awal. Langsung menjawab dari pengetahuan yang tersimpan, cepat dan ringkas.</span></button>
+      </div>
+    </div>
+    <p id="stats" class="stats"></p>
+    <button id="baruTop" class="ikon" type="button" aria-label="Chat baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </header>
+  <main class="chat" aria-label="Percakapan">
+    <section id="hero" class="hero">
+      <h2 id="sapaan"></h2>
+      <p id="sapaanSub"></p>
+      <div id="saran" class="saran" aria-label="Contoh pertanyaan"></div>
+    </section>
+    <div id="messages" class="messages" aria-live="polite"></div>
+  </main>
+  <form id="form" class="composer" autocomplete="off">
+    <div id="tingkat" class="tingkat" role="radiogroup" aria-label="Tingkat berpikir">
+      <button type="button" class="tk" role="radio" data-level="0" aria-checked="false"><span aria-hidden="true">⚡</span>Tanpa usaha</button>
+      <button type="button" class="tk" role="radio" data-level="1" aria-checked="true"><span aria-hidden="true">💭</span>Sedang</button>
+      <button type="button" class="tk" role="radio" data-level="2" aria-checked="false"><span aria-hidden="true">🧠</span>Mendalam</button>
+    </div>
+    <div class="kotak">
+      <label class="lampir" aria-label="Kirim foto, dokumen, atau ZIP">+<input id="file" class="sr" type="file" multiple accept="image/*,.zip,.txt,.csv,.tsv,.md,.json,.docx,.xlsx,text/plain,text/csv,application/json,application/zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+      <label class="sr" for="input">Pesan</label>
+      <textarea id="input" rows="1" maxlength="2000" placeholder="Tanya apa saja" enterkeyhint="enter" autocapitalize="sentences"></textarea>
+      <button id="kirimBtn" type="submit" aria-label="Kirim" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+    <button id="enterMode" class="petunjuk" type="button" aria-label="Ubah fungsi tombol Enter"></button>
+  </form>
+</div>
+<aside id="panel" class="panel" hidden aria-label="Riwayat chat">
+  <div class="tirai" id="tirai"></div>
+  <div class="laci" role="dialog" aria-modal="true" aria-labelledby="panelJudul">
+    <div class="laci-kepala"><h2 id="panelJudul">Riwayat chat</h2><button id="tutup" class="ikon" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button id="baru" class="baru" type="button">+ Chat baru</button>
+    <ul id="daftar" class="daftar"></ul>
+    <p id="panelStat" class="panel-stat"></p>
+    <button id="hapusSemua" class="hapus-semua" type="button">Hapus semua riwayat</button>
+  </div>
+</aside>
+<!-- Pengetahuan: file baru di folder pengetahuan/ didaftarkan satu baris di sini, setelah js/pengetahuan.js -->
+<script src="js/pengetahuan.js"></script>
+<script src="js/pemahaman.js"></script>
+<script src="pengetahuan/umum.js"></script>
+<script src="pengetahuan/00001-pembuat.js"></script>
+<script src="pengetahuan/00002-matematika.js"></script>
+<script src="pengetahuan/00003-sejarah-indonesia.js"></script>
+<script src="pengetahuan/00004-buah.js"></script>
+<script src="pengetahuan/00005-sayur.js"></script>
+<script src="pengetahuan/00006-pengetahuan-dasar.js"></script>
+<script src="pengetahuan/00007-psikologi-dasar.js"></script>
+<script src="pengetahuan/00008-ekonomi-dasar.js"></script>
+<script src="pengetahuan/00009-bahasa-jepang.js"></script>
+<script src="pengetahuan/00010-literasi-digital.js"></script>
+<script src="pengetahuan/00011-berpikir-kritis.js"></script>
+<script src="pengetahuan/00012-strategi-belajar.js"></script>
+<script src="pengetahuan/00013-ai-dan-pembelajaran-mesin.js"></script>
+<script src="pengetahuan/00014-pemrograman-web.js"></script>
+<script src="pengetahuan/00015-dkv-dan-multimedia.js"></script>
+<script src="pengetahuan/00016-komunikasi-dan-kerja.js"></script>
+<script src="pengetahuan/00017-bisnis-dan-proyek.js"></script>
+<script src="pengetahuan/00018-bahasa-jepang-praktis.js"></script>
+<script src="pengetahuan/00019-statistika-dan-metode-ilmiah.js"></script>
+<script src="pengetahuan/00020-keamanan-siber-dan-privasi.js"></script>
+<script src="pengetahuan/00021-literasi-keuangan-pribadi.js"></script>
+<script src="pengetahuan/00022-pemahaman-instruksi.js"></script>
+<script src="pengetahuan/00023-penalaran-lintas-topik.js"></script>
+<script src="pengetahuan/00024-pemahaman-lintas-bidang.js"></script>
+<script src="pengetahuan/00025-pemahaman-mendalam.js"></script>
+<script src="pengetahuan/00026-jago-mengobrol.js"></script>
+<script src="js/kepribadian.js"></script>
+<script src="js/logika.js"></script>
+<script src="js/sapaan.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/hitung.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/nalar.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/dokumen.js"></script>
+<script src="js/berkas.js"></script>
+<script src="js/riwayat.js"></script>
+<script src="js/obrolan.js"></script>
+<script src="js/pelaksana.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

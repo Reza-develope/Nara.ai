@@ -1,0 +1,19 @@
+{
+  "name": "nara-ai",
+  "version": "2.5.0",
+  "private": true,
+  "description": "Nara Android app dengan pemahaman instruksi dan pengetahuan lokal",
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('www',{recursive:true}); for (const f of ['index.html','style.css','js','pengetahuan','materi']) require('fs').cpSync(f,'www/'+f,{recursive:true})\"",
+    "android:init": "npx cap add android",
+    "android:sync": "npm run build && npx cap sync android",
+    "test": "node tests/uji-nara.js && node tests/uji-nalar.js && node tests/uji-pemahaman.js && node tests/uji-berkas.js && node tests/uji-hitung.js && node tests/uji-obrolan.js && node tests/uji-pelaksana.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
