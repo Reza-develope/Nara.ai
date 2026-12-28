@@ -1,8 +1,0 @@
-{
-  "appId": "id.nara.ai",
-  "appName": "Nara.ai",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  }
-}
